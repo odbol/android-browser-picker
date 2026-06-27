@@ -54,8 +54,9 @@
     <string name="customizer_entry_hide">Hide entry</string>
     <string name="customizer_entry_show">Show entry</string>
 
-    <!-- Chooser always-use checkbox -->
+    <!-- Chooser checkboxes -->
     <string name="always_use_for_domain">Always use for %s</string>
+    <string name="strip_tracking_data">Strip tracking data from URL</string>
 
     <!-- Matcher Settings -->
     <string name="activity_label_matcher_settings">URL Matcher Rules</string>

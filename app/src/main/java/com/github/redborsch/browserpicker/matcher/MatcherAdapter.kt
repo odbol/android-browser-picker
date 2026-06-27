@@ -14,6 +14,7 @@ class MatcherAdapter(
     private val onBrowserIconClick: (index: Int) -> Unit,
     private val onRegexChanged: (index: Int, regex: String) -> Unit,
     private val onToggleEnabled: (index: Int) -> Unit,
+    private val onToggleStripTracking: (index: Int) -> Unit,
     private val onDelete: (index: Int) -> Unit,
 ) : RecyclerView.Adapter<MatcherViewHolder>() {
 
@@ -39,6 +40,7 @@ class MatcherAdapter(
             onBrowserIconClick,
             onRegexChanged,
             onToggleEnabled,
+            onToggleStripTracking,
             onDelete,
         )
     }

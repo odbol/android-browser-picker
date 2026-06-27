@@ -18,6 +18,7 @@ class BrowserListHelper(
     browserList: RecyclerView,
     private val linkView: TextView,
     private val alwaysUseCheckbox: CheckBox? = null,
+    private val stripTrackingCheckbox: CheckBox? = null,
 ) {
 
     private val adapter = BrowserListAdapter(lifecycleOwner)
@@ -42,8 +43,13 @@ class BrowserListHelper(
                 if (alwaysUseCheckbox != null && host != null) {
                     alwaysUseCheckbox.text = fragment.getString(R.string.always_use_for_domain, host)
                     alwaysUseCheckbox.visibility = android.view.View.VISIBLE
+                    if (stripTrackingCheckbox != null) {
+                        stripTrackingCheckbox.visibility = android.view.View.VISIBLE
+                        stripTrackingCheckbox.isEnabled = UrlCleaner.wouldClean(intentFactory.uri)
+                    }
                 } else {
                     alwaysUseCheckbox?.visibility = android.view.View.GONE
+                    stripTrackingCheckbox?.visibility = android.view.View.GONE
                 }
                 adapter.onBrowserSelectedListener = createAdapterListener(fragment, intentFactory)
             }
@@ -65,6 +71,7 @@ class BrowserListHelper(
         fragment,
         shouldSaveMatcher = { alwaysUseCheckbox?.isChecked == true },
         matcherRegex = intentFactory.uri.host?.let { ".*${Regex.escape(it)}.*" },
+        shouldStripTracking = { stripTrackingCheckbox?.isChecked == true },
     )
 
     private fun LifecycleOwner.updateBrowserList(

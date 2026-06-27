@@ -12,9 +12,14 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:padding="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
         <ImageView
             android:id="@+id/browser_icon"
@@ -57,6 +62,16 @@
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
             android:src="@drawable/outline_close_24" />
+
+    </LinearLayout>
+
+    <CheckBox
+        android:id="@+id/strip_tracking_checkbox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:text="@string/strip_tracking_data" />
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

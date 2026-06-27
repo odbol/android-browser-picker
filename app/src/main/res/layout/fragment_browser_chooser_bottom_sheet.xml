@@ -41,6 +41,17 @@
             android:paddingEnd="@dimen/standard_padding"
             android:paddingBottom="4dp" />
 
+        <CheckBox
+            android:id="@+id/strip_tracking_checkbox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:paddingStart="@dimen/standard_padding"
+            android:paddingEnd="@dimen/standard_padding"
+            android:paddingBottom="4dp"
+            android:text="@string/strip_tracking_data"
+            android:visibility="gone" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/browser_list"
             android:layout_width="match_parent"

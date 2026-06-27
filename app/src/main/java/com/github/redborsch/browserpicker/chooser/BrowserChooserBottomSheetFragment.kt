@@ -52,6 +52,7 @@ class BrowserChooserBottomSheetFragment :
             browserList,
             link,
             alwaysUseCheckbox,
+            stripTrackingCheckbox,
         )
     }
 

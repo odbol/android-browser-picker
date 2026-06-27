@@ -53,6 +53,10 @@ class MatcherSettingsActivity : AppCompatActivity() {
                 val current = viewModel.matchers.value.getOrNull(index) ?: return@MatcherAdapter
                 viewModel.updateMatcher(index, current.copy(enabled = !current.enabled))
             },
+            onToggleStripTracking = { index ->
+                val current = viewModel.matchers.value.getOrNull(index) ?: return@MatcherAdapter
+                viewModel.updateMatcher(index, current.copy(stripTracking = !current.stripTracking))
+            },
             onDelete = { index ->
                 viewModel.removeMatcher(index)
             },

@@ -7,6 +7,11 @@ import com.github.redborsch.browserpicker.common.Globals
 import com.github.redborsch.browserpicker.common.makeCopyWithoutComponent
 import com.github.redborsch.browserpicker.shared.system.createViewIntent
 
+fun BrowserIntentFactory.withUri(newUri: Uri): BrowserIntentFactory = object : BrowserIntentFactory {
+    override val uri = newUri
+    override fun createBrowserIntent(browserPackage: String) = createViewIntent(newUri, browserPackage)
+}
+
 interface BrowserIntentFactory {
 
     val uri: Uri

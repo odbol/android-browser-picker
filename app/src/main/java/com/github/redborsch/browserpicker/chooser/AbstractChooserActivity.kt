@@ -79,7 +79,8 @@ abstract class AbstractChooserActivity : AppCompatActivity {
 
         log.d { "Auto-launching ${match.packageName} for $uriString" }
 
-        val launchIntent = factory.createBrowserIntent(match.packageName).apply {
+        val effectiveFactory = if (match.stripTracking) factory.withUri(UrlCleaner.clean(uri)) else factory
+        val launchIntent = effectiveFactory.createBrowserIntent(match.packageName).apply {
             if (!viewModel.settings.keepInRecents) {
                 addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
             }

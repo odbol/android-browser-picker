@@ -4,9 +4,13 @@ data class UrlMatcher(
     val regex: String,
     val packageName: String,
     val enabled: Boolean = true,
+    val stripTracking: Boolean = false,
 ) {
 
-    fun serialize(): String = "${if (enabled) '+' else '-'}$packageName|$regex"
+    fun serialize(): String {
+        val base = "${if (enabled) '+' else '-'}$packageName|$regex"
+        return if (stripTracking) "$base|T" else base
+    }
 
     companion object {
 
@@ -21,9 +25,14 @@ data class UrlMatcher(
             val separatorIndex = rest.indexOf('|')
             if (separatorIndex < 0) return null
             val packageName = rest.substring(0, separatorIndex)
-            val regex = rest.substring(separatorIndex + 1)
+            val afterPkg = rest.substring(separatorIndex + 1)
+            val (regex, stripTracking) = if (afterPkg.endsWith("|T")) {
+                afterPkg.dropLast(2) to true
+            } else {
+                afterPkg to false
+            }
             if (packageName.isEmpty() || regex.isEmpty()) return null
-            return UrlMatcher(regex, packageName, enabled)
+            return UrlMatcher(regex, packageName, enabled, stripTracking)
         }
     }
 }

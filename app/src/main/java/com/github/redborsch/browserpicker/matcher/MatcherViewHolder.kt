@@ -20,6 +20,7 @@ class MatcherViewHolder(
     private val onBrowserIconClick: (index: Int) -> Unit,
     private val onRegexChanged: (index: Int, regex: String) -> Unit,
     private val onToggleEnabled: (index: Int) -> Unit,
+    private val onToggleStripTracking: (index: Int) -> Unit,
     private val onDelete: (index: Int) -> Unit,
 ) : RecyclerView.ViewHolder(binding.root) {
 
@@ -79,6 +80,15 @@ class MatcherViewHolder(
         textWatcher = newWatcher
 
         bindVisibility(matcher.enabled)
+
+        binding.stripTrackingCheckbox.setOnCheckedChangeListener(null)
+        binding.stripTrackingCheckbox.isChecked = matcher.stripTracking
+        binding.stripTrackingCheckbox.setOnCheckedChangeListener { _, _ ->
+            val pos = adapterPosition
+            if (pos != RecyclerView.NO_ID.toInt()) {
+                onToggleStripTracking(pos)
+            }
+        }
 
         val browserData = browsers.find { it.packageName == matcher.packageName }
         if (browserData != null) {

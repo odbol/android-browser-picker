@@ -14,14 +14,23 @@ class BrowserSelectedListener(
     private val fragment: Fragment,
     private val shouldSaveMatcher: (() -> Boolean)? = null,
     private val matcherRegex: String? = null,
+    private val shouldStripTracking: (() -> Boolean)? = null,
 ) : OnBrowserSelectedListener {
 
     override fun onBrowserSelected(browserData: BrowserData) {
         val handler = handlers.firstOrNull { it.handles(browserData) } ?: return
-        handler.handle(browserData, intentFactory, fragment)
+        val stripTracking = shouldStripTracking?.invoke() == true
+        val factory = if (stripTracking) {
+            intentFactory.withUri(UrlCleaner.clean(intentFactory.uri))
+        } else {
+            intentFactory
+        }
+        handler.handle(browserData, factory, fragment)
         if (handler is InstalledBrowserHandler && shouldSaveMatcher?.invoke() == true && matcherRegex != null) {
             val context = fragment.context ?: return
-            Settings.getInstance(context).addUrlMatcher(UrlMatcher(matcherRegex, browserData.packageName))
+            Settings.getInstance(context).addUrlMatcher(
+                UrlMatcher(matcherRegex, browserData.packageName, stripTracking = stripTracking)
+            )
         }
     }
 }
