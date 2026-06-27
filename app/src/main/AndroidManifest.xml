@@ -75,6 +75,9 @@
         <activity
             android:name=".customizer.CustomizerActivity"
             android:label="@string/activity_label_customizer" />
+        <activity
+            android:name=".matcher.MatcherSettingsActivity"
+            android:label="@string/activity_label_matcher_settings" />
     </application>
 
 </manifest>

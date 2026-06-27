@@ -14,6 +14,7 @@ import androidx.preference.PreferenceFragmentCompat
 import com.github.redborsch.browserpicker.R
 import com.github.redborsch.browserpicker.common.Globals
 import com.github.redborsch.browserpicker.customizer.CustomizerActivity
+import com.github.redborsch.browserpicker.matcher.MatcherSettingsActivity
 import com.github.redborsch.fragment.defaultFragmentTag
 import com.github.redborsch.fragment.showDialog
 import com.github.redborsch.graphics.max
@@ -96,6 +97,13 @@ class SettingsFragment :
             }
         }
 
+        withPreference<Preference>(R.string.pref_key_url_matchers_launcher) {
+            onPreferenceClickListener = Preference.OnPreferenceClickListener {
+                launchUrlMatcherSettings()
+                true
+            }
+        }
+
         withPreference<DimensionPreference>(R.string.pref_key_peek_height) {
             max = requireContext().calculateMaximumPeekHeight()
             min = resources.getDimension(R.dimen.pref_min_peek_height).roundToInt()
@@ -108,6 +116,11 @@ class SettingsFragment :
     private fun launchBrowserListCustomizer() {
         val context = context ?: return
         startActivity(Intent(context, CustomizerActivity::class.java))
+    }
+
+    private fun launchUrlMatcherSettings() {
+        val context = context ?: return
+        startActivity(Intent(context, MatcherSettingsActivity::class.java))
     }
 
     private fun showUrlEditor(pref: Preference) {

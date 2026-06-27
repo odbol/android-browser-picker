@@ -1,9 +1,11 @@
 package com.github.redborsch.browserpicker.chooser
 
+import android.widget.CheckBox
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.RecyclerView
+import com.github.redborsch.browserpicker.R
 import com.github.redborsch.browserpicker.common.Settings
 import com.github.redborsch.browserpicker.shared.ui.BrowserListAdapter
 import com.github.redborsch.lifecycle.launchOnEachStart
@@ -15,6 +17,7 @@ class BrowserListHelper(
     lifecycleOwner: LifecycleOwner,
     browserList: RecyclerView,
     private val linkView: TextView,
+    private val alwaysUseCheckbox: CheckBox? = null,
 ) {
 
     private val adapter = BrowserListAdapter(lifecycleOwner)
@@ -35,6 +38,13 @@ class BrowserListHelper(
         launchOnEachStart {
             viewModel.browserIntentFactory.collect { intentFactory ->
                 linkView.text = intentFactory.uri.toString()
+                val host = intentFactory.uri.host
+                if (alwaysUseCheckbox != null && host != null) {
+                    alwaysUseCheckbox.text = fragment.getString(R.string.always_use_for_domain, host)
+                    alwaysUseCheckbox.visibility = android.view.View.VISIBLE
+                } else {
+                    alwaysUseCheckbox?.visibility = android.view.View.GONE
+                }
                 adapter.onBrowserSelectedListener = createAdapterListener(fragment, intentFactory)
             }
         }
@@ -53,6 +63,8 @@ class BrowserListHelper(
         viewModel.handlers,
         intentFactory,
         fragment,
+        shouldSaveMatcher = { alwaysUseCheckbox?.isChecked == true },
+        matcherRegex = intentFactory.uri.host?.let { ".*${Regex.escape(it)}.*" },
     )
 
     private fun LifecycleOwner.updateBrowserList(

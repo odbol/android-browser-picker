@@ -51,6 +51,7 @@ class BrowserChooserBottomSheetFragment :
             dialog,
             browserList,
             link,
+            alwaysUseCheckbox,
         )
     }
 

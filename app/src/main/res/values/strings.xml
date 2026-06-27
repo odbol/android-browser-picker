@@ -53,4 +53,16 @@
     <string name="customizer_confirm">Confirm customizations</string>
     <string name="customizer_entry_hide">Hide entry</string>
     <string name="customizer_entry_show">Show entry</string>
+
+    <!-- Chooser always-use checkbox -->
+    <string name="always_use_for_domain">Always use for %s</string>
+
+    <!-- Matcher Settings -->
+    <string name="activity_label_matcher_settings">URL Matcher Rules</string>
+    <string name="matcher_add">Add matcher</string>
+    <string name="matcher_delete">Delete matcher</string>
+    <string name="matcher_pick_browser">Pick browser</string>
+    <string name="matcher_regex_hint">URL pattern (regex)</string>
+    <string name="matcher_toggle_enable">Enable matcher</string>
+    <string name="matcher_toggle_disable">Disable matcher</string>
 </resources>

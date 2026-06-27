@@ -23,6 +23,8 @@
     <string name="pref_dialog_message_test_url">It is used to try the app functionality and to retrieve a browser list in the customization screen, not when opening links.</string>
 
     <string name="pref_title_customize_browser_list">Customize browser list and URL actions…</string>
+    <string name="pref_title_url_matchers">URL matcher rules…</string>
+    <string name="pref_summary_url_matchers">Auto-open a specific browser for URLs matching a pattern, skipping the picker.</string>
 
     <string name="settings_category_look_and_feel">Look and feel</string>
     <string name="settings_category_behavior">Behavior</string>

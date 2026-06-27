@@ -11,6 +11,12 @@
             android:persistent="false"
             android:title="@string/pref_title_customize_browser_list" />
 
+        <Preference
+            android:key="@string/pref_key_url_matchers_launcher"
+            android:persistent="false"
+            android:summary="@string/pref_summary_url_matchers"
+            android:title="@string/pref_title_url_matchers" />
+
         <com.github.redborsch.preferences.DimensionPreference
             android:defaultValue="@dimen/pref_default_peek_height"
             android:key="@string/pref_key_peek_height"

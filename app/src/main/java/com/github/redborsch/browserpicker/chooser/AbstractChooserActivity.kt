@@ -61,7 +61,37 @@ abstract class AbstractChooserActivity : AppCompatActivity {
             maybeReshare(intent)
             return
         }
+
+        if (viewModel.customBrowserListSettings == null && maybeAutoLaunch(browserIntentFactory, intent)) {
+            return
+        }
+
         viewModel.setBrowserIntentFactory(browserIntentFactory)
+    }
+
+    private fun maybeAutoLaunch(factory: BrowserIntentFactory, originalIntent: Intent): Boolean {
+        val uri = factory.uri
+        val uriString = uri.toString()
+        val match = viewModel.settings.urlMatchers.firstOrNull { matcher ->
+            if (!matcher.enabled) return@firstOrNull false
+            runCatching { uriString.matches(Regex(matcher.regex)) }.getOrDefault(false)
+        } ?: return false
+
+        log.d { "Auto-launching ${match.packageName} for $uriString" }
+
+        val launchIntent = factory.createBrowserIntent(match.packageName).apply {
+            if (!viewModel.settings.keepInRecents) {
+                addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+        }
+        try {
+            startActivity(launchIntent)
+        } catch (e: android.content.ActivityNotFoundException) {
+            log.e(e) { "Auto-launch failed for ${match.packageName}" }
+            return false
+        }
+        finishAndRemoveTask()
+        return true
     }
 
     private fun maybeReshare(intent: Intent) {

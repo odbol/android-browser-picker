@@ -7,6 +7,7 @@ import com.github.redborsch.browserpicker.R
 import com.github.redborsch.browserpicker.data.BrowserPickerRepository
 import com.github.redborsch.browserpicker.shared.repository.BrowserListSettings
 import com.github.redborsch.browserpicker.shared.repository.SettingsEntry
+import com.github.redborsch.browserpicker.shared.repository.UrlMatcher
 import com.github.redborsch.preferences.AbstractPreference
 import com.github.redborsch.preferences.AbstractPreferences
 import kotlin.concurrent.Volatile
@@ -56,6 +57,12 @@ class Settings private constructor(
 
     var browserList: BrowserListSettings by BrowserListPreference("BrowserList")
 
+    var urlMatchers: List<UrlMatcher> by UrlMatchersPreference("UrlMatchers")
+
+    fun addUrlMatcher(matcher: UrlMatcher) {
+        urlMatchers = urlMatchers + matcher
+    }
+
     companion object {
 
         @Volatile
@@ -68,6 +75,21 @@ class Settings private constructor(
                 }
             }
         }
+    }
+}
+
+class UrlMatchersPreference(
+    override val key: String,
+) : AbstractPreference<List<UrlMatcher>>() {
+
+    override val defaultValue: List<UrlMatcher>
+        get() = emptyList()
+
+    override fun SharedPreferences.read(): List<UrlMatcher> =
+        getStringSet(key, null)?.mapNotNull { UrlMatcher.deserialize(it) } ?: defaultValue
+
+    override fun SharedPreferences.Editor.write(value: List<UrlMatcher>) {
+        putStringSet(key, value.mapTo(HashSet()) { it.serialize() })
     }
 }
 
